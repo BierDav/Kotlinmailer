@@ -5,7 +5,7 @@ site_author: BierDav
 theme:
   name: material
   language: en
-  favicon: img/logo.png
+  favicon: img/favicon.png
   icon:
     repo: fontawesome/brands/github
   logo: img/logo.png
