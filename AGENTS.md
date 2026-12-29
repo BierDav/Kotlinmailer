@@ -1,22 +1,13 @@
-# Agent guidelines
+# Kotlinmailer
 
-## Documentation
+Keep the common Kotlin Multiplatform mail API dependency-light and portable.
+Put transport logic in its protocol module under `packages/`.
 
-- Do **not** create overview, summary, architecture, design or "notes" documents (e.g. `ARCHITECTURE.md`,
-  `SUMMARY.md`, `IMPLEMENTATION.md`, `CHANGES.md`). Explain your work in the conversation or PR description instead.
-- Allowed documentation:
-  - short code comments where the code is not self-explanatory (one or two lines, no essays),
-  - KDoc on public API,
-  - user-facing docs: `readme.md` and the Writerside topics in `docs/Writerside`.
-- When behaviour visible to library users changes, update the matching Writerside topic.
-
-## Project
-
-- Kotlin Multiplatform library, modules live in `packages/*` (`core`, `smtp`, `jmap`, `html`).
-- `core` must stay dependency-light and compile for every target; protocol code belongs in `smtp` / `jmap`.
-- Public API uses explicit API mode. After changing it run `./gradlew apiDump` and commit the `api/` files.
-
-## Before finishing
-
-- `./gradlew check` must pass (tests, detekt, `apiCheck`).
-- New behaviour needs tests, preferably in `commonTest`.
+- For public API changes use explicit API mode, run `./gradlew apiDump`
+  and commit the updated API files. Add behavior tests in `commonTest`
+  where possible. Finish with `./gradlew check`.
+- Document public APIs with KDoc. Update the relevant [Writerside topic](docs/Writerside)
+  for user-visible changes. Keep user documentation in Writerside and the
+  [readme](readme.md). Use short comments only for non-obvious code.
+- Keep summaries, design notes and architecture writeups out of the tree.
+  Explain the work in the conversation or pull request.
