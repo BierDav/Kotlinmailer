@@ -29,8 +29,7 @@ publishing {
             developers {
                 developer {
                     name.set("BierDav")
-                    organization.set("QuickMe")
-                    organizationUrl.set("https://quickme.at")
+                    url.set("https://github.com/$githubProject")
                 }
             }
 
